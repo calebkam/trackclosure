@@ -6,6 +6,13 @@ Not affiliated with Translink or Queensland Rail.
 A GitHub Actions job reads Translink's service alerts feed about every 15 minutes,
 saves closures to `data/closures.json`, and publishes the page with GitHub Pages.
 
+## Install as an app
+
+- Android, or Chrome and Edge on a computer: open the site and choose **Install app**.
+- iPhone or iPad: open the site in Safari, tap **Share**, then **Add to Home Screen**.
+
+Offline, the app shows the closures it last saved.
+
 ## Set up
 
 1. Create a new **public** repository and upload these files, keeping the folders.

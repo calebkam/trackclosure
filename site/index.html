@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17202a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <title>SEQ Track Closure Calendar (unofficial)</title>
 <meta name="claude:search" content="An unofficial calendar of South East Queensland train track closures, refreshed from open data. Filter by rail line, pick a date, and read which section is closed. A rail disruption or trackwork planner.">
 <style>
@@ -25,9 +29,10 @@ a{color:inherit}
 #filters{display:flex;flex-wrap:wrap;gap:6px}#filters button{display:flex;align-items:center;gap:6px;font-size:13px}
 #filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}</style>
-<h1>SEQ Track Closure Calendar <span style="font-size:12px;font-weight:600;border:1px solid var(--edge);background:var(--card);border-radius:999px;padding:2px 8px;vertical-align:middle;white-space:nowrap">v0.1</span></h1>
+<h1>SEQ Track Closure Calendar <span style="font-size:12px;font-weight:600;border:1px solid var(--edge);background:var(--card);border-radius:999px;padding:2px 8px;vertical-align:middle;white-space:nowrap">v0.2</span></h1>
 <p class="mute">Unofficial. Not affiliated with Translink or Queensland Rail.</p>
 <div class="note" id="status" role="status">Loading closures…</div>
+<p><button id="install" hidden>Install app</button> <span id="ios" class="mute" hidden>To install on iPhone or iPad: tap Share, then Add to Home Screen.</span></p>
 <h2>Choose your line</h2>
 <div id="filters"></div>
 
@@ -104,10 +109,18 @@ for(const e of auto)e.map=maps[e.url]||[];
 /* drop a hand-entered item once the feed covers the same line and dates */
 E=auto.concat(manual.filter(m=>!auto.some(a=>a.lines.some(l=>m.lines.includes(l))&&a.dates.some(d=>m.dates.includes(d)))));
 const age=(Date.now()-new Date(s.checked))/36e5;
-$("status").textContent=(age>2?"Warning: data may be out of date. ":"")+"Last checked "+new Date(s.checked).toLocaleString("en-AU",{timeZone:"Australia/Brisbane"})+" (Brisbane time)";
+$("status").textContent=(navigator.onLine===false?"You are offline, showing saved closures. ":"")+(age>2?"Warning: data may be out of date. ":"")+"Last checked "+new Date(s.checked).toLocaleString("en-AU",{timeZone:"Australia/Brisbane"})+" (Brisbane time)";
 }catch(e){$("status").textContent="Could not load closures. Check Translink directly."}
 draw()}
 draw();load();setInterval(load,300000);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+addEventListener("online",load);addEventListener("offline",load);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+let prompt_;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt_=e;$("install").hidden=false});
+$("install").addEventListener("click",async()=>{if(!prompt_)return;prompt_.prompt();await prompt_.userChoice;prompt_=null;$("install").hidden=true});
+addEventListener("appinstalled",()=>{$("install").hidden=true});
+if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)$("ios").hidden=false;
 </script>
 </body>
 </html>
