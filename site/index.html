@@ -50,7 +50,7 @@ a{color:inherit}
 <p class="mute">Source: Translink open data, CC BY 4.0, processed automatically. Line and section matching can be wrong, and short-notice changes may be missed. Check Translink or call 13 12 30 before you travel.</p>
 </main>
 <script>
-const L={ips:["Ipswich / Rosewood","IPS","#2e7d32"],spr:["Springfield","SPR","#00695c"],cab:["Caboolture","CAB","#1b8a3a"],nam:["Sunshine Coast / Gympie","SC","#8a6d00"],kip:["Kippa-Ring","KPR","#0277bd"],air:["Airport","AIR","#c25700"],doo:["Doomben","DOO","#8e24aa"],sho:["Shorncliffe","SHN","#1565c0"],cle:["Cleveland","CLE","#283593"],bee:["Beenleigh","BEE","#b71c1c"],gc:["Gold Coast","GC","#a67c00"],fer:["Ferny Grove","FG","#c2185b"]};
+const L={ips:["T1 Ipswich / Rosewood","T1","#2e7d32"],cab:["T1 Caboolture","T1","#2e7d32"],nam:["T1 Nambour / Gympie North","T1","#2e7d32"],spr:["T2 Springfield Central","T2","#c62828"],kip:["T2 Kippa-Ring","T2","#c62828"],doo:["T3 Doomben","T3","#7b1fa2"],cle:["T4 Cleveland","T4","#1565c0"],sho:["T4 Shorncliffe","T4","#1565c0"],air:["T5 Brisbane Airport","T5","#8a6d00"],gc:["T5 Varsity Lakes","T5","#8a6d00"],bee:["T6 Beenleigh","T6","#00695c"],fer:["T6 Ferny Grove","T6","#00695c"]};
 const S=s=>s.split(",");
 const all=Object.keys(L);
 let E=[];
@@ -70,7 +70,7 @@ const [y,m]=month.split("-").map(Number),first=(new Date(Date.UTC(y,m-1,1)).getU
 let h=S("Mon,Tue,Wed,Thu,Fri,Sat,Sun").map(x=>`<div class="dow">${x}</div>`).join("")+"<div></div>".repeat(first);
 for(let i=1;i<=len;i++){const d=month+"-"+String(i).padStart(2,"0"),ev=on(d);
 let ks=[...new Set(ev.flatMap(e=>e.lines.length===all.length?(line==="all"?["ALL"]:[line]):line==="all"?e.lines:[line]))];
-h+=`<button class="day${d===sel?" sel":""}${d===today?" today":""}" data-d="${d}" aria-label="${long(d)}, ${ev.length} closures"><span class="n">${i}</span>${ks.map(k=>k==="ALL"?'<span class="chip" style="background:#444">ALL pm</span>':`<span class="chip" style="background:${L[k][2]}">${L[k][1]}</span>`).join("")}</button>`}
+h+=`<button class="day${d===sel?" sel":""}${d===today?" today":""}" data-d="${d}" aria-label="${long(d)}, ${ev.length} closures"><span class="n">${i}</span>${ks.filter((k,i)=>k==="ALL"||ks.findIndex(j=>L[j]&&L[j][1]===L[k][1])===i).map(k=>k==="ALL"?'<span class="chip" style="background:#444">ALL pm</span>':`<span class="chip" style="background:${L[k][2]}">${L[k][1]}</span>`).join("")}</button>`}
 $("cal").innerHTML=h;}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 function detail(){$("dtitle").textContent=long(sel);const ev=on(sel);
