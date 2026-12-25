@@ -87,7 +87,8 @@ else if(b.id==="prev"||b.id==="nxt"){const [y,m]=month.split("-").map(Number);mo
 draw()});
 const get=f=>fetch(f+"?t="+Date.now()).then(r=>{if(!r.ok)throw Error(f);return r.json()});
 async function load(){try{
-const [auto,manual,s]=await Promise.all(["closures.json","manual.json","status.json"].map(get));
+const [auto,manual,s,known]=await Promise.all(["closures.json","manual.json","status.json","sections.json"].map(get));
+for(const e of auto)if(!e.sections.length)e.sections=known[e.url]||[];
 /* drop a hand-entered item once the feed covers the same line and dates */
 E=auto.concat(manual.filter(m=>!auto.some(a=>a.lines.some(l=>m.lines.includes(l))&&a.dates.some(d=>m.dates.includes(d)))));
 const age=(Date.now()-new Date(s.checked))/36e5;

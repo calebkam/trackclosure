@@ -18,13 +18,14 @@ saves closures to `data/closures.json`, and publishes the page with GitHub Pages
 
 ## Check the first run
 
-The code has been tested on made-up feed data, not the live feed. Compare the page
+Line matching is automatic. Compare the page
 with Translink's site. If closures are missing or on the wrong line, adjust the
 filter and `LINES` in `scripts/fetch.py`.
 
 ## Notes
 
 - GitHub can delay scheduled runs, and may pause them after 60 days without repository activity.
+- The feed does not name closed sections, so `data/sections.json` holds them by Translink page address. Add new ones there.
 - `data/manual.json` holds announced dates entered by hand. Edit or empty it as needed.
 - Tests: `python -m unittest discover tests`
 - Data: Translink open data, CC BY 4.0.

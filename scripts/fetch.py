@@ -87,8 +87,8 @@ def days(periods):
 
 def lines_for(title, body):
     listed = re.search(r"Affected lines?\s*:?\s*([^\n]+)", body, re.I)
-    where = listed.group(1) if listed else title
-    if re.search(r"\ball lines\b", where, re.I):
+    where = re.split(r"Next normal|Dates?:|Start:|End:", listed.group(1))[0] if listed else title
+    if re.search(r"\ball lines", where, re.I):
         return list(LINES)
     found = [k for k, p in LINES.items() if re.search(p, where, re.I)]
     if not found:
@@ -114,7 +114,8 @@ def parse(data):
             title = plain(text(alert, 10))
             body = plain(text(alert, 11))
             both = f"{title}\n{body}"
-            if not re.search(r"track (closure|work)|(rail ?)?buses (will )?replace (\w+ )?trains", both, re.I):
+            if not (re.search(r"track (closure|work)", title, re.I)
+                    or re.search(r"buses (will )?replace (\w+ )?trains", body, re.I)):
                 continue
             dates = days(alert.get(1, []))
             if not dates:

@@ -40,6 +40,15 @@ class FetchTests(unittest.TestCase):
     def test_unrelated_alert_ignored(self):
         self.assertEqual(parse(feed("Temporary stop closure", "Bus stop moved.")), [])
 
+    def test_run_together_text(self):
+        [e] = parse(feed("Late night track closures", "Affected lines: All linesNext normal service: Thursday"))
+        self.assertEqual(len(e["lines"]), 12)
+        [e] = parse(feed("Weekend track closure", "Affected lines: T4 ShorncliffeDates: also T6 Beenleigh"))
+        self.assertEqual(e["lines"], ["sho"])
+
+    def test_station_closure_ignored(self):
+        self.assertEqual(parse(feed("Moorooka station - extended closure", "Ongoing track closures.")), [])
+
     def test_empty_feed_rejected(self):
         with self.assertRaises(ValueError):
             parse(f(1, f(1, b"2.0")))
