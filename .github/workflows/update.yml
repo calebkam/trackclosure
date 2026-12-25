@@ -33,7 +33,7 @@ jobs:
       - name: Build site
         run: |
           mkdir _site
-          cp site/index.html data/closures.json data/manual.json data/sections.json _site/
+          cp site/index.html data/closures.json data/manual.json data/sections.json data/diagrams.json _site/
           echo "{\"checked\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > _site/status.json
       - uses: actions/upload-pages-artifact@v3
         with:

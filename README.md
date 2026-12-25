@@ -25,7 +25,7 @@ filter and `LINES` in `scripts/fetch.py`.
 ## Notes
 
 - GitHub can delay scheduled runs, and may pause them after 60 days without repository activity.
-- The feed does not name closed sections, so `data/sections.json` holds them by Translink page address. Add new ones there.
+- The feed does not name closed sections, so `data/sections.json` holds them by Translink page address. Add new ones there, and station diagrams in `data/diagrams.json`.
 - `data/manual.json` holds announced dates entered by hand. Edit or empty it as needed.
 - Tests: `python -m unittest discover tests`
 - Data: Translink open data, CC BY 4.0.
