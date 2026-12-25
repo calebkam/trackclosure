@@ -3,7 +3,7 @@
 Shows South East Queensland train track closures by line and date.
 Not affiliated with Translink or Queensland Rail.
 
-A GitHub Actions job reads Translink's service alerts feed about every 15 minutes,
+A GitHub Actions job reads Translink's service alerts feed every 12 hours (about 5 am and 5 pm Brisbane time),
 saves closures to `data/closures.json`, and publishes the page with GitHub Pages.
 
 ## Install as an app

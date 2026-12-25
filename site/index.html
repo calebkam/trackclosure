@@ -109,7 +109,7 @@ for(const e of auto)e.map=maps[e.url]||[];
 /* drop a hand-entered item once the feed covers the same line and dates */
 E=auto.concat(manual.filter(m=>!auto.some(a=>a.lines.some(l=>m.lines.includes(l))&&a.dates.some(d=>m.dates.includes(d)))));
 const age=(Date.now()-new Date(s.checked))/36e5;
-$("status").textContent=(navigator.onLine===false?"You are offline, showing saved closures. ":"")+(age>2?"Warning: data may be out of date. ":"")+"Last checked "+new Date(s.checked).toLocaleString("en-AU",{timeZone:"Australia/Brisbane"})+" (Brisbane time)";
+$("status").textContent=(navigator.onLine===false?"You are offline, showing saved closures. ":"")+(age>18?"Warning: data may be out of date. ":"")+"Last checked "+new Date(s.checked).toLocaleString("en-AU",{timeZone:"Australia/Brisbane"})+" (Brisbane time)";
 }catch(e){$("status").textContent="Could not load closures. Check Translink directly."}
 draw()}
 draw();load();setInterval(load,300000);
