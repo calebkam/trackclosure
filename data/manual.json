@@ -1,0 +1,77 @@
+[
+ {
+  "title": "Rosewood line closure",
+  "dates": [
+   "2027-02-06",
+   "2027-02-07",
+   "2027-02-08"
+  ],
+  "lines": [
+   "ips"
+  ],
+  "sections": [],
+  "details": "Announced dates only, entered by hand on 25 December 2026. Sections and times were not yet published.",
+  "url": "https://translink.com.au/service-updates/major-weekday-track-closures"
+ },
+ {
+  "title": "Beenleigh and Gold Coast extended closure",
+  "dates": [
+   "2027-03-22",
+   "2027-03-23",
+   "2027-03-24",
+   "2027-03-25",
+   "2027-03-26",
+   "2027-03-27",
+   "2027-03-28",
+   "2027-03-29",
+   "2027-03-30",
+   "2027-03-31",
+   "2027-04-01",
+   "2027-04-02",
+   "2027-04-03",
+   "2027-04-04",
+   "2027-04-05",
+   "2027-04-06",
+   "2027-04-07",
+   "2027-04-08",
+   "2027-04-09",
+   "2027-04-10",
+   "2027-04-11"
+  ],
+  "lines": [
+   "bee",
+   "gc"
+  ],
+  "sections": [],
+  "details": "Announced dates only, entered by hand on 25 December 2026. Sections and times were not yet published.",
+  "url": "https://translink.com.au/service-updates/major-weekday-track-closures"
+ },
+ {
+  "title": "Sunshine Coast line closure",
+  "dates": [
+   "2027-04-03",
+   "2027-04-04",
+   "2027-04-05"
+  ],
+  "lines": [
+   "nam"
+  ],
+  "sections": [],
+  "details": "Announced dates only, entered by hand on 25 December 2026. Sections and times were not yet published.",
+  "url": "https://translink.com.au/service-updates/major-weekday-track-closures"
+ },
+ {
+  "title": "Sunshine Coast line closure",
+  "dates": [
+   "2027-04-17",
+   "2027-04-18",
+   "2027-04-19"
+  ],
+  "lines": [
+   "nam"
+  ],
+  "sections": [],
+  "details": "Announced dates only, entered by hand on 25 December 2026. Sections and times were not yet published.",
+  "url": "https://translink.com.au/service-updates/major-weekday-track-closures"
+ }
+]

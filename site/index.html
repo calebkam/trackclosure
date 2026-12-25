@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEQ Track Closure Calendar (unofficial)</title>
+<meta name="claude:search" content="An unofficial calendar of South East Queensland train track closures, refreshed from open data. Filter by rail line, pick a date, and read which section is closed. A rail disruption or trackwork planner.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202a;--mute:#5d6975;--edge:#dde1e6;--warn:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--bg:#12161b;--card:#1b2128;--ink:#eef1f4;--mute:#9aa6b2;--edge:#303943;--warn:#3a3119}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:22px 0 8px}
+p{margin:4px 0}.mute{color:var(--mute);font-size:13px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:5px 10px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #3b82f6}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>.note{background:var(--warn);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:13px}
+#filters{display:flex;flex-wrap:wrap;gap:6px}#filters button{display:flex;align-items:center;gap:6px;font-size:13px}
+#filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}</style>
+<h1>SEQ Track Closure Calendar <span style="font-size:12px;font-weight:600;border:1px solid var(--edge);background:var(--card);border-radius:999px;padding:2px 8px;vertical-align:middle;white-space:nowrap">v0.1</span></h1>
+<p class="mute">Unofficial. Not affiliated with Translink or Queensland Rail.</p>
+<div class="note" id="status" role="status">Loading closures…</div>
+<h2>Choose your line</h2>
+<div id="filters"></div>
+
+<style>#next{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:10px 12px;margin-top:12px}</style>
+<div id="next"></div>
+
+<style>.nav{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}.nav h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.dow{text-align:center;font-size:12px;color:var(--mute)}
+.grid .day{min-height:72px;padding:3px;border-radius:6px;display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left}
+.day.sel{outline:3px solid var(--ink)}.day.today .n{background:var(--ink);color:var(--bg);border-radius:10px;padding:0 6px;align-self:flex-start}
+.n{font-size:13px}.chip{font-size:10px;font-weight:600;color:#fff;border-radius:3px;padding:0 3px;overflow:hidden;white-space:nowrap}</style>
+<div class="nav"><button id="prev" aria-label="Previous month">&#8592;</button><h2 id="month"></h2><button id="nxt" aria-label="Next month">&#8594;</button></div>
+<div class="grid" id="cal"></div>
+
+<style>.ev{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:12px;margin-bottom:10px}
+.ev h3{margin:0;font-size:15px}</style>
+<h2 id="dtitle"></h2>
+<div id="detail"></div>
+<p class="mute">Source: Translink open data, CC BY 4.0, processed automatically. Line and section matching can be wrong, and short-notice changes may be missed. Check Translink or call 13 12 30 before you travel.</p>
+</main>
+<script>
+const L={ips:["Ipswich / Rosewood","IPS","#2e7d32"],spr:["Springfield","SPR","#00695c"],cab:["Caboolture","CAB","#1b8a3a"],nam:["Sunshine Coast / Gympie","SC","#8a6d00"],kip:["Kippa-Ring","KPR","#0277bd"],air:["Airport","AIR","#c25700"],doo:["Doomben","DOO","#8e24aa"],sho:["Shorncliffe","SHN","#1565c0"],cle:["Cleveland","CLE","#283593"],bee:["Beenleigh","BEE","#b71c1c"],gc:["Gold Coast","GC","#a67c00"],fer:["Ferny Grove","FG","#c2185b"]};
+const S=s=>s.split(",");
+const all=Object.keys(L);
+let E=[];
+const $=i=>document.getElementById(i);
+const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Brisbane"}).format(new Date());
+const fmt=(s,o)=>new Intl.DateTimeFormat("en-AU",{timeZone:"UTC",...o}).format(new Date(s+"T00:00Z"));
+const long=s=>fmt(s,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+let line="all";try{const v=localStorage.getItem("line");if(L[v])line=v}catch(e){}
+let sel=today,month=sel.slice(0,7);
+const match=e=>line==="all"||e.lines.includes(line);
+const on=d=>E.filter(e=>e.dates.includes(d)&&match(e));
+function filters(){$("filters").innerHTML=[["all",["All lines"]],...Object.entries(L)].map(([k,v])=>`<button data-l="${k}" aria-pressed="${k===line}">${v[2]?`<span class="dot" style="background:${v[2]}"></span>`:""}${v[0]}</button>`).join("")}
+function next(){const list=E.filter(e=>match(e)&&e.dates.at(-1)>=today).sort((a,b)=>a.dates[0].localeCompare(b.dates[0])).slice(0,3);
+$("next").innerHTML="<b>Current and next closures</b>"+(list.length?list.map(e=>`<p><button data-d="${e.dates[0]>today?e.dates[0]:today}">${fmt(e.dates[0],{day:"numeric",month:"short"})}${e.dates.length>1?" – "+fmt(e.dates.at(-1),{day:"numeric",month:"short"}):""}</button> ${esc(e.title)}</p>`).join(""):"<p>None found for this line. That does not guarantee there are none.</p>")}
+function cal(){$("month").textContent=fmt(month+"-01",{month:"long",year:"numeric"});
+const [y,m]=month.split("-").map(Number),first=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,len=new Date(Date.UTC(y,m,0)).getUTCDate();
+let h=S("Mon,Tue,Wed,Thu,Fri,Sat,Sun").map(x=>`<div class="dow">${x}</div>`).join("")+"<div></div>".repeat(first);
+for(let i=1;i<=len;i++){const d=month+"-"+String(i).padStart(2,"0"),ev=on(d);
+let ks=[...new Set(ev.flatMap(e=>e.lines.length===all.length?(line==="all"?["ALL"]:[line]):line==="all"?e.lines:[line]))];
+h+=`<button class="day${d===sel?" sel":""}${d===today?" today":""}" data-d="${d}" aria-label="${long(d)}, ${ev.length} closures"><span class="n">${i}</span>${ks.map(k=>k==="ALL"?'<span class="chip" style="background:#444">ALL pm</span>':`<span class="chip" style="background:${L[k][2]}">${L[k][1]}</span>`).join("")}</button>`}
+$("cal").innerHTML=h;}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+function detail(){$("dtitle").textContent=long(sel);const ev=on(sel);
+$("detail").innerHTML=ev.length?ev.map(e=>`<div class="ev"><h3>${esc(e.title)}</h3>
+<p>${e.lines.map(k=>L[k]?`<span class="chip" style="background:${L[k][2]}">${L[k][0]}</span>`:"").join(" ")}</p>
+${e.sections.length?`<p><b>Between:</b> ${e.sections.map(esc).join("; ")}</p>`:"<p>Section not stated. See the details.</p>"}
+<details><summary>Details</summary><p style="white-space:pre-line">${esc(e.details)}</p></details>
+${e.url.startsWith("https://")?`<p class="mute"><a href="${esc(e.url)}" target="_blank" rel="noopener">Check the source</a></p>`:""}</div>`).join(""):'<div class="ev">No closure listed for this date and line.</div>'}
+function draw(){filters();next();cal();detail()}
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+if(b.dataset.l){line=b.dataset.l;try{localStorage.setItem("line",line)}catch(e){}}
+else if(b.dataset.d){sel=b.dataset.d;month=sel.slice(0,7)}
+else if(b.id==="prev"||b.id==="nxt"){const [y,m]=month.split("-").map(Number);month=new Date(Date.UTC(y,m-1+(b.id==="nxt"?1:-1),1)).toISOString().slice(0,7)}
+draw()});
+const get=f=>fetch(f+"?t="+Date.now()).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+async function load(){try{
+const [auto,manual,s]=await Promise.all(["closures.json","manual.json","status.json"].map(get));
+/* drop a hand-entered item once the feed covers the same line and dates */
+E=auto.concat(manual.filter(m=>!auto.some(a=>a.lines.some(l=>m.lines.includes(l))&&a.dates.some(d=>m.dates.includes(d)))));
+const age=(Date.now()-new Date(s.checked))/36e5;
+$("status").textContent=(age>2?"Warning: data may be out of date. ":"")+"Last checked "+new Date(s.checked).toLocaleString("en-AU",{timeZone:"Australia/Brisbane"})+" (Brisbane time)";
+}catch(e){$("status").textContent="Could not load closures. Check Translink directly."}
+draw()}
+draw();load();setInterval(load,300000);
+</script>
+</body>
+</html>
