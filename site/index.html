@@ -39,7 +39,7 @@ a{color:inherit}
 .dow{text-align:center;font-size:12px;color:var(--mute)}
 .grid .day{min-height:72px;padding:3px;border-radius:6px;display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left}
 .day.sel{outline:3px solid var(--ink)}.day.today .n{background:var(--ink);color:var(--bg);border-radius:10px;padding:0 6px;align-self:flex-start}
-.n{font-size:13px}.chip{font-size:10px;font-weight:600;color:#fff;border-radius:3px;padding:0 3px;overflow:hidden;white-space:nowrap}</style>
+.n{font-size:13px}.chip{font-size:10px;font-weight:600;color:#fff;border-radius:3px;padding:0 3px;overflow:hidden;white-space:nowrap}.chip[style*="ffc425"],.chip[style*="0098d8"]{color:#111}</style>
 <div class="nav"><button id="prev" aria-label="Previous month">&#8592;</button><h2 id="month"></h2><button id="nxt" aria-label="Next month">&#8594;</button></div>
 <div class="grid" id="cal"></div>
 
@@ -50,7 +50,7 @@ a{color:inherit}
 <p class="mute">Source: Translink open data, CC BY 4.0, processed automatically. Line and section matching can be wrong, and short-notice changes may be missed. Check Translink or call 13 12 30 before you travel.</p>
 </main>
 <script>
-const L={ips:["T1 Ipswich / Rosewood","T1","#2e7d32"],cab:["T1 Caboolture","T1","#2e7d32"],nam:["T1 Nambour / Gympie North","T1","#2e7d32"],spr:["T2 Springfield Central","T2","#c62828"],kip:["T2 Kippa-Ring","T2","#c62828"],doo:["T3 Doomben","T3","#7b1fa2"],cle:["T4 Cleveland","T4","#1565c0"],sho:["T4 Shorncliffe","T4","#1565c0"],air:["T5 Brisbane Airport","T5","#8a6d00"],gc:["T5 Varsity Lakes","T5","#8a6d00"],bee:["T6 Beenleigh","T6","#00695c"],fer:["T6 Ferny Grove","T6","#00695c"]};
+const L={ips:["T1 Ipswich / Rosewood","T1","#008752"],cab:["T1 Caboolture","T1","#008752"],nam:["T1 Nambour / Gympie North","T1","#008752"],spr:["T2 Springfield Central","T2","#0098d8"],kip:["T2 Kippa-Ring","T2","#0098d8"],doo:["T3 Doomben","T3","#a54399"],cle:["T4 Cleveland","T4","#00467f"],sho:["T4 Shorncliffe","T4","#00467f"],air:["T5 Brisbane Airport","T5","#ffc425"],gc:["T5 Varsity Lakes","T5","#ffc425"],bee:["T6 Beenleigh","T6","#e31837"],fer:["T6 Ferny Grove","T6","#e31837"]};
 const S=s=>s.split(",");
 const all=Object.keys(L);
 let E=[];
