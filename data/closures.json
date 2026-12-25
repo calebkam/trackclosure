@@ -1,1 +1,154 @@
-[]
+[
+ {
+  "title": "Moorooka station - extended closure",
+  "dates": [
+   "2026-03-02"
+  ],
+  "lines": [],
+  "sections": [],
+  "details": "We\u2019re building a better rail network for South East Queensland, but that means ongoing track closures and travel changes.On Monday 2 March, Moorooka station temporarily closed as part of the Cross River Rail Delivery Authority's rolling program of station accessibility upgrades.",
+  "url": "https://translink.com.au/updates/962201"
+ },
+ {
+  "title": "Boxing Day long weekend track closure - T4 Cleveland",
+  "dates": [
+   "2026-12-26",
+   "2026-12-27",
+   "2026-12-28"
+  ],
+  "lines": [
+   "cle"
+  ],
+  "sections": [],
+  "details": "Track closure in briefStart: First service Saturday 26 DecemberEnd: Last service Monday 28 DecemberAffected lines: T4 ClevelandNext normal service: First train on Tuesday 29 DecemberView map of closure.",
+  "url": "https://translink.com.au/updates/1209961"
+ },
+ {
+  "title": "Weekend track closure - T5 Varsity Lakes and T6 Beenleigh",
+  "dates": [
+   "2027-01-02",
+   "2027-01-03",
+   "2027-01-09",
+   "2027-01-10"
+  ],
+  "lines": [
+   "bee",
+   "gc"
+  ],
+  "sections": [],
+  "details": "OverviewAffected lines: T5 Varsity Lakes and T6 BeenleighDates:Saturday 2 and Sunday 3 JanuarySaturday 9 and Sunday 10 JanuaryThese closures are part of the January 2027 major weekday and weekend track closures impacting T5 Varsity Lakes and T6 Beenleigh services.",
+  "url": "https://translink.com.au/updates/1216821"
+ },
+ {
+  "title": "Weekday track closure - T5 Varsity Lakes and T6 Beenleigh",
+  "dates": [
+   "2027-01-04",
+   "2027-01-05",
+   "2027-01-06",
+   "2027-01-07",
+   "2027-01-08"
+  ],
+  "lines": [
+   "bee",
+   "gc"
+  ],
+  "sections": [],
+  "details": "OverviewAffected lines: T5 Varsity Lakes and T6 BeenleighDates:Monday 4 to Friday 8 JanuaryThese closures are part of the January 2027 major weekday and weekend track closures impacting T5 Varsity Lakes and T6 Beenleigh services.",
+  "url": "https://translink.com.au/updates/1217066"
+ },
+ {
+  "title": "Weekend track closure - T4 Shorncliffe",
+  "dates": [
+   "2027-01-09",
+   "2027-01-10"
+  ],
+  "lines": [
+   "sho",
+   "bee",
+   "gc"
+  ],
+  "sections": [],
+  "details": "OverviewAffected lines: T4 ShorncliffeDates:Saturday 9 and Sunday 10 JanuaryDuring this time, there are also closures impacting T5 Varsity Lakes and T6 Beenleigh services as part of the January 2027 major weekday and weekend track closures",
+  "url": "https://translink.com.au/updates/1239611"
+ },
+ {
+  "title": "Weekday track closure - T5 Varsity Lakes and T6 Beenleigh",
+  "dates": [
+   "2027-01-11",
+   "2027-01-12",
+   "2027-01-13",
+   "2027-01-14",
+   "2027-01-15",
+   "2027-01-18",
+   "2027-01-19",
+   "2027-01-20",
+   "2027-01-21",
+   "2027-01-22",
+   "2027-01-25"
+  ],
+  "lines": [
+   "bee",
+   "gc"
+  ],
+  "sections": [],
+  "details": "OverviewAffected lines: T5 Varsity Lakes and T6 BeenleighDates:Monday 11 to Friday 15 JanuaryMonday 18 to Friday 22 JanuaryMonday 25 JanuaryThese closures are part of the January 2027 major weekday and weekend track closures impacting T5 Varsity Lakes and T6 Beenleigh services.",
+  "url": "https://translink.com.au/updates/1217321"
+ },
+ {
+  "title": "Weekend track closure - T5 Varsity Lakes and T6 Beenleigh",
+  "dates": [
+   "2027-01-16",
+   "2027-01-17",
+   "2027-01-23",
+   "2027-01-24",
+   "2027-01-26"
+  ],
+  "lines": [
+   "bee",
+   "gc"
+  ],
+  "sections": [],
+  "details": "OverviewAffected lines: T5 Varsity Lakes and T6 BeenleighDates: Saturday 16 and Sunday 17 JanuarySaturday 23 and Sunday 24 JanuaryTuesday 26 JanuaryThese closures are part of the January 2027 major weekday and weekend track closures impacting T5 Varsity Lakes and T6 Beenleigh services.",
+  "url": "https://translink.com.au/updates/1218091"
+ },
+ {
+  "title": "Late night track closures - inner city stations",
+  "dates": [
+   "2027-01-27"
+  ],
+  "lines": [],
+  "sections": [],
+  "details": "Track closure in briefStart: 9:30pm Wednesday 27 JanuaryEnd: Last service Wednesday 27 JanuaryAffected lines: All linesNext normal service: First service Thursday 28 JanuaryView map of closure.",
+  "url": "https://translink.com.au/updates/1217991"
+ },
+ {
+  "title": "Late night track closure - inner city, inner north stations and T6 Ferny Grove",
+  "dates": [
+   "2027-01-28"
+  ],
+  "lines": [
+   "fer"
+  ],
+  "sections": [],
+  "details": "Track closure in briefStart: 9:30pm Thursday 28 JanuaryEnd: Last service Thursday 28 JanuaryAffected lines: All linesNext normal service: First train on Friday 29 JanuaryView map of closure.",
+  "url": "https://translink.com.au/updates/1217996"
+ },
+ {
+  "title": "Major weekend track closure - Northern lines",
+  "dates": [
+   "2027-01-30",
+   "2027-01-31"
+  ],
+  "lines": [
+   "cab",
+   "nam",
+   "kip",
+   "air",
+   "doo",
+   "sho"
+  ],
+  "sections": [],
+  "details": "Track closure in briefStart: First service Saturday 30 JanuaryEnd: Last service Sunday 31 JanuaryAffected lines: T1 Caboolture, T1 Gympie North, T2 Kippa Ring, T3 Doomben, T4 Shorncliffe and T5 Brisbane AirportNext normal service: First train on Monday 1 FebruaryView map of closure.",
+  "url": "https://translink.com.au/updates/1218001"
+ }
+]
